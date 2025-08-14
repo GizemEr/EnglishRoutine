@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İngilizce Çalışma Planı Takipçisi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        /* Özel checkbox stili */
+        .task-checkbox:checked + .checkbox-custom-bg {
+            background-color: #34d399;
+            border-color: #34d399;
+        }
+        .task-checkbox:checked + .checkbox-custom-bg .checkbox-tick {
+            opacity: 1;
+        }
+        .day-btn.active {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased text-slate-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        
+        <!-- Başlık -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">İngilizce Geliştirme Planım</h1>
+            <p class="text-slate-600 mt-2">Günlük hedeflerini takip et ve motivasyonunu yüksek tut!</p>
+        </header>
+
+        <!-- Gün Seçimi -->
+        <nav class="bg-white rounded-xl shadow-sm p-2 mb-8 flex flex-wrap justify-center gap-2">
+            <button data-day="pazartesi" class="day-btn flex-grow text-center px-4 py-2 rounded-lg transition-colors duration-300 hover:bg-blue-100">Pazartesi</button>
+            <button data-day="sali" class="day-btn flex-grow text-center px-4 py-2 rounded-lg transition-colors duration-300 hover:bg-blue-100">Salı</button>
+            <button data-day="carsamba" class="day-btn flex-grow text-center px-4 py-2 rounded-lg transition-colors duration-300 hover:bg-blue-100">Çarşamba</button>
+            <button data-day="persembe" class="day-btn flex-grow text-center px-4 py-2 rounded-lg transition-colors duration-300 hover:bg-blue-100">Perşembe</button>
+            <button data-day="cuma" class="day-btn flex-grow text-center px-4 py-2 rounded-lg transition-colors duration-300 hover:bg-blue-100">Cuma</button>
+            <button data-day="cumartesi" class="day-btn flex-grow text-center px-4 py-2 rounded-lg transition-colors duration-300 hover:bg-blue-100">Cumartesi</button>
+            <button data-day="pazar" class="day-btn flex-grow text-center px-4 py-2 rounded-lg transition-colors duration-300 hover:bg-blue-100">Pazar</button>
+        </nav>
+
+        <!-- Günlük Plan Başlığı -->
+        <div class="mb-6">
+            <h2 id="plan-day-title" class="text-2xl font-semibold text-slate-800"></h2>
+             <!-- İlerleme Çubuğu -->
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                <div id="progress-bar" class="bg-green-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Görev Listesi -->
+        <main id="task-list" class="space-y-4">
+            <!-- Görev kartları buraya eklenecek -->
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Pazartesi ve Salı günleri için görev listelerini ayrı olarak tanımla
+            const pazartesiTasks = [
+                {
+                    title: "Günün İlk Çalışması: Kelime & Dil Bilgisi",
+                    duration: "Toplam 1 Saat",
+                    activity: "Güne sahip olduğun kaynaklarla kelime ve dil bilgisi temellerini güçlendirerek başla.",
+                    resources: [
+                        { icon: "fa-solid fa-video", text: "Udemy Kelime Kursu" },
+                        { icon: "fa-solid fa-mobile-screen-button", text: "Wordismo" },
+                        { icon: "fa-solid fa-book-open", text: "MKPUBLICATIONS English Grammar Today" },
+                        { icon: "fa-solid fa-video", text: "Udemy İngilizce Eğitim Seti" }
+                    ]
+                },
+                {
+                    title: "Kısa Mola Aktivitesi: Pasif Dinleme & Tekrar",
+                    duration: "Toplam 30 Dakika",
+                    activity: "Gün içinde kulağını İngilizceye alıştır.",
+                    resources: [
+                        { icon: "fa-solid fa-film", text: "Voscreen" }
+                    ]
+                },
+                {
+                    title: "Günün İkinci Çalışması: Aktif Konuşma ve Yazma",
+                    duration: "Toplam 1.5 - 2 Saat",
+                    activity: "Öğrendiklerini pratiğe dökme zamanı.",
+                    resources: [
+                        { icon: "fa-solid fa-comments", text: "Eşinle konuşma pratiği" },
+                        { icon: "fa-solid fa-pen-to-square", text: "Grammarly ile yazı kontrolü" }
+                    ]
+                }
+            ];
+
+            const saliTasks = [
+                {
+                    title: "Günün İlk Çalışması: İleri Seviye Okuma",
+                    duration: "Toplam 1 Saat",
+                    activity: "Okuma becerini yapılandırılmış bir şekilde geliştir.",
+                    resources: [
+                        { icon: "fa-solid fa-book", text: "EWA uygulamasından bir bölüm oku" },
+                        { icon: "fa-solid fa-video", text: "Udemy Reading Kursu" }
+                    ]
+                },
+                {
+                    title: "Günün İkinci Çalışması: Esnek Pratik",
+                    duration: "Toplam 1.5 - 2 Saat",
+                    activity: "Bu zaman dilimini o hafta en çok zorlandığın veya geliştirmek istediğin alana ayır.",
+                    resources: [
+                        { icon: "fa-solid fa-headphones", text: "TED Talk veya Podcast dinle" },
+                        { icon: "fa-solid fa-book-open-reader", text: "English Grammar Today veya Essential English Review'dan tekrar yap" },
+                        { icon: "fa-solid fa-mobile-screen-button", text: "Wordismo kelime tekrarı" },
+                        { icon: "fa-solid fa-pencil", text: "Serbest yazı pratiği yap" }
+                    ]
+                }
+            ];
+
+            // Tüm çalışma planını içeren veri yapısı
+            const studyPlan = {
+                pazartesi: pazartesiTasks,
+                sali: saliTasks,
+                carsamba: JSON.parse(JSON.stringify(pazartesiTasks)), // Pazartesi'nin kopyasını oluştur
+                persembe: JSON.parse(JSON.stringify(saliTasks)),     // Salı'nın kopyasını oluştur
+                cuma: [
+                    {
+                        title: "Günün İlk Çalışması: Haftalık Tekrar",
+                        duration: "Toplam 1 Saat",
+                        activity: "Hafta boyunca öğrendiklerini pekiştir.",
+                        resources: [
+                            { icon: "fa-solid fa-mobile-screen-button", text: "Wordismo'daki tüm kelimeleri tekrar et" },
+                            { icon: "fa-solid fa-book", text: "Kitap ve Udemy notlarını gözden geçir" },
+                            { icon: "fa-solid fa-globe", text: "Essential English Review'dan kontrol yap" }
+                        ]
+                    },
+                    {
+                        title: "Günün İkinci Çalışması: IELTS/TOEFL Yazma Pratiği",
+                        duration: "Toplam 2 Saat",
+                        activity: "Sınav formatına uygun yazma alıştırmaları yap.",
+                        resources: [
+                            { icon: "fa-solid fa-globe", text: "IELTS Liz" },
+                            { icon: "fa-brands fa-youtube", text: "E2 Test Prep YouTube Kanalı" },
+                            { icon: "fa-solid fa-earth-americas", text: "Resmi Sınav Siteleri" }
+                        ]
+                    }
+                ],
+                cumartesi: [
+                    {
+                        title: "Yoğun Sınav Simülasyonu",
+                        duration: "Toplam 3 Saat",
+                        activity: "Gerçek sınav koşullarını simüle et.",
+                        resources: [
+                            { icon: "fa-solid fa-stopwatch", text: "Listening, Reading, Writing bölümlerini zaman tutarak çöz" }
+                        ]
+                    },
+                    {
+                        title: "Değerlendirme ve Pratik",
+                        duration: "Toplam 2 Saat",
+                        activity: "Hatalarını analiz et ve konuşma bölümüne hazırlan.",
+                        resources: [
+                            { icon: "fa-solid fa-magnifying-glass-chart", text: "Deneme sınavındaki yanlışlarını incele" },
+                            { icon: "fa-solid fa-microphone-lines", text: "Eşinle güncel Speaking soruları üzerinden pratik yap" }
+                        ]
+                    }
+                ],
+                pazar: [
+                    {
+                        title: "Serbest Pratik ve Eğlence",
+                        duration: "Serbest Zaman",
+                        activity: "İngilizceyi hayatının keyli bir parçası haline getir.",
+                        resources: [
+                            { icon: "fa-solid fa-tv", text: "Netflix/HBO'dan dizi/film izle (İngilizce altyazılı)" },
+                            { icon: "fa-solid fa-film", text: "Voscreen'de klipler izle" },
+                            { icon: "fa-solid fa-lightbulb", text: "TED Talk izle ve 'Shadowing' yap" }
+                        ]
+                    }
+                ]
+            };
+            
+            // Gerekli DOM elementleri
+            const taskList = document.getElementById('task-list');
+            const dayButtons = document.querySelectorAll('.day-btn');
+            const planDayTitle = document.getElementById('plan-day-title');
+            const progressBar = document.getElementById('progress-bar');
+
+            // Görev kartını oluşturan fonksiyon
+            function createTaskCard(task, day, index) {
+                const isCompleted = localStorage.getItem(`${day}-${index}`) === 'true';
+
+                const resourcesHTML = task.resources.map(resource => `
+                    <li class="flex items-center gap-3">
+                        <i class="${resource.icon} text-blue-500"></i>
+                        <span>${resource.text}</span>
+                    </li>
+                `).join('');
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-xl shadow-sm p-5 transition-all duration-300 ${isCompleted ? 'opacity-60 bg-slate-50' : ''}`;
+                card.innerHTML = `
+                    <label class="flex items-start gap-4 cursor-pointer">
+                        <input type="checkbox" class="task-checkbox hidden" data-day="${day}" data-index="${index}" ${isCompleted ? 'checked' : ''}>
+                        <div class="checkbox-custom-bg flex-shrink-0 w-6 h-6 rounded-md border-2 border-slate-300 flex items-center justify-center transition-all duration-300">
+                            <svg class="checkbox-tick w-4 h-4 text-white opacity-0 transition-opacity duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex flex-col sm:flex-row justify-between sm:items-center">
+                                <h3 class="font-bold text-lg text-slate-800">${task.title}</h3>
+                                <span class="text-sm font-medium bg-blue-100 text-blue-700 px-2 py-1 rounded-full mt-2 sm:mt-0">${task.duration}</span>
+                            </div>
+                            <p class="text-slate-600 mt-2 mb-4">${task.activity}</p>
+                            <ul class="space-y-2 text-slate-700">
+                                ${resourcesHTML}
+                            </ul>
+                        </div>
+                    </label>
+                `;
+                return card;
+            }
+
+            // Belirli bir günün planını ekrana çizen fonksiyon
+            function renderPlan(day) {
+                taskList.innerHTML = '';
+                const dayTasks = studyPlan[day];
+                if (!dayTasks) return;
+
+                const dayNames = { pazartesi: "Pazartesi", sali: "Salı", carsamba: "Çarşamba", persembe: "Perşembe", cuma: "Cuma", cumartesi: "Cumartesi", pazar: "Pazar" };
+                planDayTitle.textContent = `${dayNames[day]} Planı`;
+
+                dayTasks.forEach((task, index) => {
+                    const card = createTaskCard(task, day, index);
+                    taskList.appendChild(card);
+                });
+
+                updateProgress(day);
+                updateActiveButton(day);
+            }
+            
+            // İlerleme çubuğunu güncelleyen fonksiyon
+            function updateProgress(day) {
+                const dayTasks = studyPlan[day];
+                if (!dayTasks) return;
+                const totalTasks = dayTasks.length;
+                let completedTasks = 0;
+                for (let i = 0; i < totalTasks; i++) {
+                    if (localStorage.getItem(`${day}-${i}`) === 'true') {
+                        completedTasks++;
+                    }
+                }
+                const progressPercentage = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
+                progressBar.style.width = `${progressPercentage}%`;
+            }
+
+            // Aktif gün butonunu güncelleyen fonksiyon
+            function updateActiveButton(day) {
+                dayButtons.forEach(button => {
+                    button.classList.toggle('active', button.dataset.day === day);
+                });
+            }
+
+            // Checkbox durumunu yöneten olay dinleyici
+            taskList.addEventListener('change', (e) => {
+                if (e.target.classList.contains('task-checkbox')) {
+                    const day = e.target.dataset.day;
+                    const index = e.target.dataset.index;
+                    localStorage.setItem(`${day}-${index}`, e.target.checked);
+                    
+                    // Kartın görünümünü güncelle
+                    const card = e.target.closest('.bg-white');
+                    card.classList.toggle('opacity-60', e.target.checked);
+                    card.classList.toggle('bg-slate-50', e.target.checked);
+
+                    updateProgress(day);
+                }
+            });
+
+            // Gün değiştirme butonları için olay dinleyicileri
+            dayButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    renderPlan(button.dataset.day);
+                });
+            });
+
+            // Sayfa yüklendiğinde bugünün planını göster
+            function initializeApp() {
+                const dayMap = ['pazartesi', 'sali', 'carsamba', 'persembe', 'cuma', 'cumartesi', 'pazar'];
+                const today = new Date().getDay();
+                const currentDayKey = dayMap[today];
+                renderPlan(currentDayKey);
+            }
+
+            initializeApp();
+        });
+    </script>
+</body>
+</html>
