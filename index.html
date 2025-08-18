@@ -115,6 +115,7 @@
                     resources: [
                         { icon: "fa-solid fa-headphones", text: "TED Talk veya Podcast dinle" },
                         { icon: "fa-solid fa-book-open-reader", text: "English Grammar Today veya Essential English Review'dan tekrar yap" },
+                        { icon: "fa-solid fa-globe", text: "British Council Grammar alıştırmaları yap" },
                         { icon: "fa-solid fa-mobile-screen-button", text: "Wordismo kelime tekrarı" },
                         { icon: "fa-solid fa-pencil", text: "Serbest yazı pratiği yap" }
                     ]
@@ -135,7 +136,7 @@
                         resources: [
                             { icon: "fa-solid fa-mobile-screen-button", text: "Wordismo'daki tüm kelimeleri tekrar et" },
                             { icon: "fa-solid fa-book", text: "Kitap ve Udemy notlarını gözden geçir" },
-                            { icon: "fa-solid fa-globe", text: "Essential English Review'dan kontrol yap" }
+                            { icon: "fa-solid fa-globe", text: "Essential English Review veya British Council'dan kontrol yap" }
                         ]
                     },
                     {
@@ -172,7 +173,7 @@
                     {
                         title: "Serbest Pratik ve Eğlence",
                         duration: "Serbest Zaman",
-                        activity: "İngilizceyi hayatının keyli bir parçası haline getir.",
+                        activity: "İngilizceyi hayatının keyifli bir parçası haline getir.",
                         resources: [
                             { icon: "fa-solid fa-tv", text: "Netflix/HBO'dan dizi/film izle (İngilizce altyazılı)" },
                             { icon: "fa-solid fa-film", text: "Voscreen'de klipler izle" },
@@ -289,7 +290,7 @@
 
             // Sayfa yüklendiğinde bugünün planını göster
             function initializeApp() {
-                const dayMap = ['pazartesi', 'sali', 'carsamba', 'persembe', 'cuma', 'cumartesi', 'pazar'];
+                const dayMap = ['pazar', 'pazartesi', 'sali', 'carsamba', 'persembe', 'cuma', 'cumartesi'];
                 const today = new Date().getDay();
                 const currentDayKey = dayMap[today];
                 renderPlan(currentDayKey);
