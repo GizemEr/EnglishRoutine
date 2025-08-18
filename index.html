@@ -290,7 +290,7 @@
 
             // Sayfa yüklendiğinde bugünün planını göster
             function initializeApp() {
-                const dayMap = ['pazar', 'pazartesi', 'sali', 'carsamba', 'persembe', 'cuma', 'cumartesi'];
+                const dayMap = ['pazartesi', 'sali', 'carsamba', 'persembe', 'cuma', 'cumartesi', 'pazar'];
                 const today = new Date().getDay();
                 const currentDayKey = dayMap[today];
                 renderPlan(currentDayKey);
