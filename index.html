@@ -77,11 +77,11 @@
         document.addEventListener('DOMContentLoaded', () => {
 
             const studyPlan = {
-                pazartesi: [ // TEMA: AKADEMİK OKUMA VE GRAMER TEMELLERİ
+                pazartesi: [ // TEMA: TEMEL OKUMA VE KELİME HAZIRLIĞI
                     {
-                        title: "Okuma Becerisi Geliştirme",
+                        title: "Akademik Okuma ve Kelime Tespiti",
                         duration: "1.5 Saat",
-                        activity: "Akademik okuma becerini ve kelime dağarcığını geliştirmek için Reader at Work kitabından bir bölüm oku, tüm alıştırmalarını eksiksiz yap ve bilmediğin kelimeleri not al.",
+                        activity: "Reader at Work kitabından bir bölüm oku. Amacın metni anlamak ve bilmediğin kelimelerin altını çizmek (kelime hasadı). Her kelimede durma, akışı koru.",
                         resources: [ { icon: "fa-solid fa-book-atlas", text: "ODTÜ - Reader at Work 1" } ]
                     },
                     {
@@ -91,26 +91,26 @@
                         resources: [ { icon: "fa-solid fa-spell-check", text: "MKPUBLICATIONS - English Grammar Today" } ]
                     }
                 ],
-                sali: [ // TEMA: TOEFL SINAVINA GİRİŞ (ALICI BECERİLER)
+                sali: [ // TEMA: KELİME DAĞARCIĞINI GÜÇLENDİRME
                     {
-                        title: "TOEFL Reading Pratiği",
+                        title: "Kelime Derinleştirme",
                         duration: "1.5 Saat",
-                        activity: "Sınav formatına alışmak için TOEFL kitabından bir 'Reading' bölümünü SÜRE TUTARAK çöz. Sonrasında cevaplarını kontrol et ve yanlışlarının nedenini analiz et.",
-                        resources: [ { icon: "fa-solid fa-file-lines", text: "TOEFL iBT 15th Edition" } ]
+                        activity: "Dün 'hasat' ettiğin kelimeleri kişisel listene ekle (cümleleriyle birlikte!). Anlamlarını ve kullanımlarını öğren. Bu kelimeleri pekiştirmek için Wordismo ve Udemy kursunu kullan.",
+                        resources: [ { icon: "fa-solid fa-star", text: "Kişisel Kelime Listen" }, { icon: "fa-solid fa-mobile-screen-button", text: "Wordismo" }, { icon: "fa-solid fa-video", text: "Udemy Kelime Kursu" } ]
                     },
                     {
-                        title: "TOEFL Listening Pratiği",
+                        title: "Dinleme Alışkanlığı",
                         duration: "1 Saat",
-                        activity: "Bir 'Listening' bölümünü tamamla. Konuşma metinlerini (transcript) inceleyerek kaçırdığın noktaları ve bilmediğin ifadeleri belirle.",
+                        activity: "TOEFL Listening bölümünden bir dinleme parçasını baskı olmadan dinle. Amacın genel konuyu anlamak. Anlamadığın yerleri metinden (transcript) kontrol et ve yeni ifadeleri not al.",
                         resources: [ { icon: "fa-solid fa-headphones-simple", text: "TOEFL iBT 15th Edition" } ]
                     }
                 ],
-                carsamba: [ // TEMA: KELİME ODAĞI VE ESNEK TEKRAR
+                carsamba: [ // TEMA: TEKRAR VE ESNEK PRATİK
                     {
-                        title: "Yoğun Kelime Çalışması",
+                        title: "Aktif Kelime Tekrarı",
                         duration: "1 Saat",
-                        activity: "Pazartesi ve Salı günü not aldığın kelimeleri tekrar et. Kelime kartları oluştur veya Wordismo'ya ekle. Udemy kursundan yeni kelimeler öğren.",
-                        resources: [ { icon: "fa-solid fa-star", text: "Kişisel Kelime Listen" }, { icon: "fa-solid fa-mobile-screen-button", text: "Wordismo" }, { icon: "fa-solid fa-video", text: "Udemy Kelime Kursu" } ]
+                        activity: "Haftanın ilk iki gününde öğrendiğin kelimeleri aktif olarak tekrar et. Kelime kartları veya Wordismo üzerinden kendini test et.",
+                        resources: [ { icon: "fa-solid fa-layer-group", text: "Kişisel Kelime Listen / Wordismo" } ]
                     },
                     {
                         title: "Esnek Pekiştirme (Seçmeli)",
@@ -119,18 +119,18 @@
                         resources: [ { icon: "fa-solid fa-globe", text: "British Council Grammar Alıştırması" }, { icon: "fa-solid fa-laptop-code", text: "Essential English Review Alıştırması" }, { icon: "fa-solid fa-podcast", text: "İlgili bir konuda kısa bir podcast dinle" } ]
                     }
                 ],
-                persembe: [ // TEMA: TOEFL SINAVINA GİRİŞ (ÜRETİCİ BECERİLER)
+                persembe: [ // TEMA: TOEFL'A BASKISIZ YAKLAŞIM
                     {
-                        title: "TOEFL Writing Stratejileri ve Pratiği",
+                        title: "TOEFL Reading Analizi (Süresiz)",
                         duration: "1.5 Saat",
-                        activity: "Writing kitabından bir soru tipini (Integrated/Independent) detaylıca incele. Stratejileri öğrendikten sonra bir deneme 'essay' yaz.",
-                        resources: [ { icon: "fa-solid fa-pen-nib", text: "Writing for the TOEFL iBT" } ]
+                        activity: "SÜRE TUTMADAN bir TOEFL Reading bölümünü çöz. Asıl amacın metni anlamak, soru tiplerini tanımak ve yeni kelimeleri 'hasat' etmek. Yanlışların neden kaynaklandığını sakince analiz et.",
+                        resources: [ { icon: "fa-solid fa-file-lines", text: "TOEFL iBT 15th Edition" } ]
                     },
-                    {
-                        title: "TOEFL Speaking Pratiği",
+                     {
+                        title: "TOEFL Speaking & Writing Pratiği",
                         duration: "1 Saat",
-                        activity: "TOEFL kitaplarındaki 'Speaking' sorularını kullanarak eşinle pratik yap. Süre tutarak cevap vermeye ve cevaplarını yapılandırmaya odaklan.",
-                        resources: [ { icon: "fa-solid fa-comments", text: "Eşinle Konuşma Pratiği" }, { icon: "fa-solid fa-book", text: "TOEFL Kitaplarındaki Sorular" } ]
+                        activity: "Sınav formatına alışmak için bir Writing ve bir Speaking sorusuna göz at. Cevaplarını planla. Speaking için eşinle pratik yap, Writing için bir taslak oluştur.",
+                        resources: [ { icon: "fa-solid fa-comments", text: "Eşinle Konuşma Pratiği" }, { icon: "fa-solid fa-pen-nib", text: "Writing for the TOEFL iBT" } ]
                     }
                 ],
                 cuma: [ // TEMA: ENTEGRASYON VE STRATEJİ
@@ -249,9 +249,10 @@
                 const dayNames = { pazartesi: "Pazartesi", sali: "Salı", carsamba: "Çarşamba", persembe: "Perşembe", cuma: "Cuma", cumartesi: "Cumartesi", pazar: "Pazar" };
                 
                 let theme = 'DİNLENME VE PEKİŞTİRME';
-                if (day === 'pazartesi') theme = 'AKADEMİK OKUMA VE GRAMER';
-                else if (day === 'sali' || day === 'persembe') theme = 'TOEFL BECERİLERİ';
-                else if (day === 'carsamba') theme = 'KELİME ODAĞI VE ESNEK TEKRAR';
+                if (day === 'pazartesi') theme = 'TEMEL OKUMA VE KELİME HAZIRLIĞI';
+                else if (day === 'sali') theme = 'KELİME DAĞARCIĞINI GÜÇLENDİRME';
+                else if (day === 'carsamba') theme = 'TEKRAR VE ESNEK PRATİK';
+                else if (day === 'persembe') theme = "TOEFL'A BASKISIZ YAKLAŞIM";
                 else if (day === 'cuma') theme = 'ENTEGRASYON VE STRATEJİ';
                 else if (day === 'cumartesi') theme = `DÖNÜŞÜMLÜ CUMARTESİ (${isEvenWeek ? 'ÇİFT HAFTA' : 'TEK HAFTA'})`;
 
